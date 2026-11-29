@@ -221,7 +221,21 @@ export default defineSetup('Angular starter with consents gate', [
     // Without this the acceptance is a 403 and the user is locked out for good:
     // nothing authorises PATCH /users/{userId} out of the box, and a guard
     // never gets a say on a request the ACL already refused.
-    check: ({ service }) => service.permissionExists(PERMISSION_ID),
+    // The versions are compared, not merely the permission's presence. They are
+    // half of a pair: the guard rule demands a version and this permission
+    // stamps one, and a check that only asks "does it exist" leaves the stamp on
+    // the old value when the rule moves to a new one. The user then accepts, is
+    // stamped with the old version, is compared against the new one, and is
+    // blocked for ever by a form that told them it worked.
+    async check({ service }) {
+      if (!(await service.permissionExists(PERMISSION_ID))) return false;
+      const res = await service.fetch(`/acl/${PERMISSION_ID}`);
+      const doc = (await res.json()) as {
+        mongo?: { mergeRequest?: { latestConsents?: { tos?: string; pp?: string } } };
+      };
+      const stamped = doc.mongo?.mergeRequest?.latestConsents;
+      return stamped?.tos === TOS_VERSION && stamped?.pp === PP_VERSION;
+    },
     apply: ({ service }) =>
       service.putPermission(PERMISSION_ID, {
         predicate:
