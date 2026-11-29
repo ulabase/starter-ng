@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:54a0261086779a16e65756d8a597d2f10b9a1b9199a91f6c21126bbf481849c6",
+  "pageVersion": "sha256:bb94c7619cd2096ae26798a29956e9163d8080c973bea4902f100049aace6d42",
   "claims": [
     {
       "id": "claim_0407e343b72140f4ab7799355702d73d",
-      "statement": "Browser bootstrap runs main.ts → bootstrapApplication(App, appConfig); appConfig registers global error listeners, provideRouter(activeRoutes), provideClientHydration(withEventReplay()), provideRhAuth({ apiBaseUrl, onError: consentsOnError }), and AppTitleStrategy as the TitleStrategy.",
+      "statement": "Browser bootstrap runs main.ts → bootstrapApplication(App, appConfig); appConfig registers global error listeners, provideRouter(activeRoutes), provideClientHydration(withEventReplay(), withNoIncrementalHydration()), provideRhAuth({ apiBaseUrl, onError: consentsOnError }), and AppTitleStrategy as the TitleStrategy.",
       "evidence": [
         {
-          "resource": "repo://src/app/app.config.ts#L15-L28",
-          "version": "repo-lines-v1:sha256:ad0428a0edbcb56a9cc368887c3d874618032454351fe9f5bdde80d39f45ff8a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5OGFjYWE0ODhlZjBhY2Q3MWYwY2VkZjNiZjZiNGRiZjI4ZWZmNWI3NzE1YTJjMzZhYWE1NGUxZWE3OTU3ZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3ZTM4NzAyNTU1MzNhMGFiMzcyNTQ4YWNjOGE5NWMxYmJiZmI4Mjg2YWZkMWUxNTk3NjMxM2Y1ZGU5OWZlZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/app/app.config.ts#L21-L30",
+          "version": "repo-lines-v1:sha256:1f2e0a9b164e3efc54e2fdfcfd2807ecef0cc8b835780c3ce60fc33c40c168b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4OTlhMTY4MWUzM2FhNGEyZTM2OWU1YjYyOGI1YWY3Y2RjMTA3MmYxYWE4NjE1OGNiNzQ0YjljYmQyNmU5NjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkNjk2NTE4MTQ0ZDVhZTI3ZWRlODkwYWYwN2M1NWM4MGE3ODFjYWNlYzllMjA2Y2E5MmQ0ODcxNjE2MDhiYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5NmZlNzBkMGI3MzhlMzNhZDQzYzJkZDE4Mzk3MmFlZTgxYzkzNmNiYjk0YjI1YmM3YTQxOTgzZTY2Mjc0MzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2MzhkYTc2YzRmNDYyMDdiZmM2NzY1ZmQyOTk0ZDgyYWY1ZTNjNTUyMzA4M2ZhMzQzNTQwODNlMTJjYjhhOTAifQ"
         },
         {
           "resource": "repo://src/main.ts#L1-L5",
@@ -35,26 +35,26 @@
       "statement": "Invalid-apiUrl invariant: when isValidApiBaseUrl(environment.apiUrl) is false, appConfig supplies an empty route array to provideRouter (so initial navigation and guards never run against a bad backend) and app.html renders the Connect-your-service setup screen instead of router-outlet; App also logs which environment file to fix.",
       "evidence": [
         {
-          "resource": "repo://src/app/app.config.ts#L9-L16",
-          "version": "repo-lines-v1:sha256:62efdaed813b590539ca7aba9d636a37e8aa6d20adbd831beea17d0a817a7484:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTFjMWI2Nzg2Njk4MmZhY2QyNzU5MGRjNGNhOTc2ZWFjN2Q0MGYxMjZjNGYzYTliZjQ3ZjU2MTY1MmIzYzI3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDU3YTg0OGRmYThlMTBkN2U5YWJlZDllYmJhM2I2NWQzNGI2MjJiN2IzYmQ3Njk5ZWFmOTAwM2ZjYjFiZGFiNCJ9"
+          "resource": "repo://src/app/app.config.ts#L14-L19",
+          "version": "repo-lines-v1:sha256:835186aaa33830b812a4241e3c2ddb6c8177d58cb9f1bdab8a8e1f68d11082ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGNhYjMwYTViNGExY2NiZDA4ZTQyMjU2OWQ5YTg3Y2IyMzRiOWNiZmQ0OGQ0YWI0ZGNjNTNhOTcxZjZmNWUzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk4YWNhYTQ4OGVmMGFjZDcxZjBjZWRmM2JmNmI0ZGJmMjhlZmY1Yjc3MTVhMmMzNmFhYTU0ZTFlYTc5NTdlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzQ3OWZkM2ViMWJiNDNlMDIxMGI2NTBhNzJlNWEzZTU1ZDhiMTczYzM3NmY1ZTljMWVlYzRhNzg1NDEyYWViYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODZlODEwNDQyYTU5NjhlYTRmYTIyMjZiZDA2ZDNlMjUxOTYyYWU3MTJhNzBkYmNkZGI0NDFkNGY0ZmJkNjU2YSJ9"
         },
         {
-          "resource": "repo://src/app/app.html#L1-L20",
-          "version": "repo-lines-v1:sha256:8450e7a8b64cf1124dbbfa2716a399b175f43e31b5c3a5d0c350559ef180c40c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExNmI0YmNmMTEyODc4MGFjY2QzMGUxMzE4MDdlNDMyNmY3NGIwOTkxZTA3NmIzN2Y0MzJjZDQ4OTA5MWNjMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlYWM0YjFlYmE1ZmViZDFiMGI5YjEwNmE4ZjRhNDM2ZTE2MGQ4NzI2YzU3OTlhMmM0NmI2MTRjZTgxM2VhODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiYTA2NzE2ODUxN2IzZWFjNGU0N2ZmNmU5MDhlYmU1MDBhOTkzY2Q5NTU5MzU0Mzc0YjUyYzA3ZmQ5OWE0NTgifQ"
+          "resource": "repo://src/app/app.html#L3-L12",
+          "version": "repo-lines-v1:sha256:e125d46ce3b85d8eee3a597930e4ded33cc47ef881de8931e95078c5a0f96779:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMzY3ZDJlMGRkZTA4YjA2NmJlNzM4NzRlM2FkMGQ1N2MwYjQxYmFmM2Y0NzU2MzgwNGM5N2Y3MDc1NmM3YzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzNTliN2E3NTlhZWI0OGExMTJmNTY3NmRmNDM5YzBmNzA2N2Q4NzQ3OTEwNDNkZmEyY2Q3OGM1NTBlODhmZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0M2Q2OWRiOTIxNDI5ZmYzZDVkMDQ2MTIzZmJlZmM0NDNmMTZhNjI0MWVmNmVjZWZkYjIxNTFiYzVlMTFjNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmZGNhM2U5MWYwMDI3Njk5YjllMzk1ZWIxMjk5MGRmZDhlOTFkYWY0Y2E4NWIyMTkzNWEwZjViNWEyMTQ2NjkifQ"
         },
         {
-          "resource": "repo://src/app/app.ts#L52-L65",
-          "version": "repo-lines-v1:sha256:e8323d316169b5bbf68895b3963f5d0a80bd21a06c8c5945b3eed4c5b338eeaa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3NjJkZWY3ZTk0YmU5OWQ3YjBkNGUzMmU3NzkxNTY0YzZiOTVlNzgwYmNjMDA0ZTEwNDg5ZDUyYjM3ZWYyMmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMWZjODA3MWJkNTQ3ZGJiNTljNzUxMWMyODkyYjEwMzJmOWUzMjA3NTgwZTNhNzJmM2IyNzk2NDI1YjZlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmOWZlZGNhMDY0OTUxYTc4M2M1MGE2YjJmMjA0Nzk2Mzk3NWJiMzg3YWUwMDU3MmVlMWM5MzRmOTcwMTVjNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzOGY4N2E4OTc4ZmNmMjdjMGUyNzdjZTkxN2Y1YWU3MWRkMjE2OGZkZTdiM2Y5NGU0ZWUxYTFjYzQ1OTRhM2QifQ"
+          "resource": "repo://src/app/app.ts#L49-L64",
+          "version": "repo-lines-v1:sha256:08b265cbcece4fbc573ab00568ee908cbe2548adcf422ffdaad7990e4614690c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMTM3OTVmNDViZWNkYjY4NmM4NTMzMDYyOTc4ODkxMmQzMTY3MjU4ZTU0NWNjMjc2YzA4OWJiZWZlNWY3NDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3M2Y0NjNkNDI4ZmRlN2U4MTFjYmMzOWEwZTA1OGQ1YjUwZGMzMThkZWE3ZDIwNTY5ZGI3MTJhZTkwMDljNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4MTdhMTVlNTk5MDkzZGM3NDEyMjAyNjExMGU0Yzg5YmZiODU1NjVjYTc4N2U4MmIyMWI5Yzk1Zjc5OGQ3MWUifQ"
         }
       ]
     },
     {
       "id": "claim_0adab5ddfebd4a7e9ebeaf18dff44f4f",
-      "statement": "Hybrid SSR render modes in app.routes.server.ts: public auth pages auth/login, auth/signup, auth/forgot-password, and auth/reset-password are RenderMode.Prerender (signup when emailRegistration or oauthLogin, the reset pair when passwordReset); auth/verify (emailRegistration) and both invitation paths auth/activate and invitations/accept (teamInvitations) are RenderMode.Client; the authenticated shell path '' and catch-all '**' are RenderMode.Client.",
+      "statement": "Hybrid SSR render modes in app.routes.server.ts: public auth pages auth/login, auth/signup, auth/forgot-password, and auth/reset-password are RenderMode.Prerender (signup when emailRegistration or oauthLogin, the reset pair when passwordReset); auth/verify (emailRegistration) and both invitation paths auth/activate and invitations/accept (teamInvitations) are RenderMode.Client; the public welcome page at path '' is RenderMode.Server; and the catch-all '**' — which covers the authenticated shell and its children — is RenderMode.Client.",
       "evidence": [
         {
           "resource": "repo://src/app/app.routes.server.ts#L1-L59",
-          "version": "repo-lines-v1:sha256:adebe88d84dbf59586844b3085a89bf830efc12cdb386d9c57b82ce1f11a182b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyZWY0YjQxZGIwYjJhYmUxMzdjMWQyZDZlY2UwODIxOWU4ODgwNzYxNDkwYTRhMzg3OTY1NWYwMTkwNjM5OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:9bff37501200f3c478ee9142a3baa354737e8ea1e8b4b31f055254ba445879da:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyZWY0YjQxZGIwYjJhYmUxMzdjMWQyZDZlY2UwODIxOWU4ODgwNzYxNDkwYTRhMzg3OTY1NWYwMTkwNjM5OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -63,36 +63,36 @@
       "statement": "serverRoutes must mirror the conditional client routes in app.routes.ts — every server entry has to match an actual client route or SSR route extraction fails — and both files gate the same feature-flag combinations (emailRegistration, passwordReset, oauthLogin, teamInvitations).",
       "evidence": [
         {
-          "resource": "repo://src/app/app.routes.server.ts#L3-L40",
-          "version": "repo-lines-v1:sha256:052b993e9c591a542dd8ca4225dbb83ffd41e909ff14673a8ca9415853fb6a1a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3ZGRmYmMxNTc5Y2IyN2QzY2MyZDk2ZGFiYWQwMzM1NDJmZTY1ZGRhNGQ1ZmY3YzE2OWZkYWE5YTg0NzllMzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0NmIwNTRjNDZmMjhiMWM3MjE0Nzg1ZjI5MGM2NmU2ZDllNTU4ZWEwNjA1MzJhZWFlNmQ0YzRmMWFkODBlYjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1ZGUxNWYyZTQ1ZmQxYTU5OGYwYmZkNmE5MzZhNGIwY2Y5NzliMTRkZDBhYTMzZWQxNjA1NDc4ZDgxNGFmZWUifQ"
+          "resource": "repo://src/app/app.routes.server.ts#L4-L48",
+          "version": "repo-lines-v1:sha256:43b35882aa9c72f60660a750587f77f0369d26cd0294e1ec48faf45075ef12bd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyMWQwOWViOWNmNzE5YTBlODYwZTk0YzI3MGU1MDc3OWZkYjM2MjU1OWRmOTRmMTk3Y2IzNDI2YjcxYjA1YTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlZjZkMjhlYTljMTY5NTU0NTM4YzJkY2MwNzE0NTc2NjZiZmE1ZDFjZWZmMWE3MzU0NTNhZTEwYTViODg2MWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0MGQ5YmJiZDliOGMzMWQ2ODkyMTc5NGEyMTBjYTJkMmE1NTIxYjE1YzFhOWVkZWQ0YzUzNGNhYTIwNzFjOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3OGY3ZDhjNmJhOGJhZWI4NmI0MzU2Y2NiM2I1ZDEwODBjODk4YjlhZGM5NTZkZDVmMWViNmMwMDRkNWQwMjcifQ"
         },
         {
-          "resource": "repo://src/app/app.routes.ts#L25-L98",
-          "version": "repo-lines-v1:sha256:dd91842d254470e2efe778d1c31a6f6214234555504ddc831ea036cf3cc08954:eyJzZWxlY3RlZExpbmVDb3VudCI6NzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlOGIyMWIxYzQwN2NhNmI2ODAwYjBlZTJjNWZiMzUxYWMyM2UzYmUxNWM2Njk4ZGNhZTAzZGU1OTU5YmE3OWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjMzE3NmZiY2Y0YzBhYTQyYmZhZTQxYjE2YzdlZTYyNjczMDg5YTIwNGUwNTg2NmM3ZmM2ZjJlNGJhNzNiNDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0YjEyZmQ4NjZlMTA5YmU1N2M2NGZkZDAwZGM5MGZmZDE1OTM0MTBiN2JmMzEwZmJlZDY3ODdlNWYzOTBlMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkYjkzYmU4OGYyZDEyZGMxMmRhNWVjNzRlYmI1ZWRjZDA5NTAwYjliOGUyZDE4MjA5MzAyNWM1ZDY3ODRlZjgifQ"
+          "resource": "repo://src/app/app.routes.ts#L21-L80",
+          "version": "repo-lines-v1:sha256:95c293e51f5d27b0c388263e2caf2e5637ccf6ec647ab1c8781e45438d721138:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0NjUzZmFjZmE0MjJhYTEwOGFjMzFhYTVhMDJhOTIwNzc5YTM2MDNiOTI4ZWJiNzAwMjRjOWVjYzU0YWE2NWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhMTFlMDg5MDA4OGYzMThmZTMzMGFiOGE2MThlYjRlOTI5NmNhN2RkYzA4NDY0NzFmM2I2ZTVkZjc2MWI4N2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1NGYyN2ZiZWNkNDAyODhiMzQ2YWM5OGU4MmVjMTMwMzlhNDBmZTFhYjUzOTEyNWNjYjVhMTY0MzA0YmIxNDAifQ"
         }
       ]
     },
     {
       "id": "claim_040083ee5f1642be95c9bfc4daf09b28",
-      "statement": "Key constraint: the bearer token is held in the browser (kit's localStorage persistence, fed via setToken), not in a cookie the server receives, so authenticated routes cannot be server-rendered; the shell path '' and '**' are explicitly RenderMode.Client for that reason.",
+      "statement": "Key constraint: the bearer token is held in the browser (kit's localStorage persistence, fed via setToken), not in a cookie the server receives, so authenticated routes cannot be server-rendered; the signed-in shell falls under the '**' catch-all, which is explicitly RenderMode.Client for that reason (the serverRoutes comment names the browser-held token).",
       "evidence": [
         {
-          "resource": "repo://src/app/app.routes.server.ts#L50-L58",
-          "version": "repo-lines-v1:sha256:d5539d758a9b57ef5a509f04d2706395f11ea14869b7103b5213151ff00547e1:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDg2YWI2M2VjMjkyNzEzMzdiNjAzNTMzMDNiN2QyNDNlMTgxMDljZGZkMjM4YmMzMmQyNWM3NWFhMjRiYmY1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTc4ZDU1YmIxODBjNDNmYTcxNDNlOTZhMTJkNjM1NGQ0MWNhMjU4YzEwOTJlYzFlZDMzZDBjMjNjYmQzMGNjZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjAyZDJjMGQ2ZGM1ZTc0ZDkyZmExNGI5MWRiZWEyNjQwOTBiZWIzNWZkYjkxODhkOWIzNDExODFkY2U5ZjRjZSJ9"
+          "resource": "repo://src/app/app.routes.server.ts#L49-L58",
+          "version": "repo-lines-v1:sha256:41f880774a078f8bb8dbe4d3b9330bb24f44667f8c5494681142798818de04c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxMTFmMjM5YWM2NWM5ZmVjZDRmNzk3NWQ0ZWUwYzY3N2I1OGE4ZWE2Nzg1MmVhMjVkMjc5MjM5MjUxOGQyZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5YWFhYmQyYzJhMjI3ZDQzOTVmYjZhNTQwNTExYjc0ZjRlOTc3NzNkNGQ5NDMyYWVhZjI0ZGY3ODBhNGZjYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UifQ"
         },
         {
-          "resource": "repo://src/app/app.ts#L10-L25",
-          "version": "repo-lines-v1:sha256:f5344cc1c4218aa73e92df52f082a3534f5c21349c5f624de9454470ebb29ee3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiYTM5Mzc1N2RkZjM4M2FiNmI2OGQ5NTlmNDNhMTI5ODA4YzNiYWRkODZiM2FiYTg3MWMxNzgxOGEwNTNjMGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwZGE1YWEwOWY5YTMzOWJiZDljODc1ZDg2MmI1OTg1YmEwMjRhNDEyNDA1NjE2NDc2ZjAxMWQ4MWU4YjkyNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkNjNhOWIwY2NlMTQxOGZlMzkzNzU4YWVhNGNlMGZjZGE1NGNhYTIyY2FkMWYxMzUyNTFjMWQ3NzAwMjk4ODYifQ"
+          "resource": "repo://src/app/app.ts#L21-L23",
+          "version": "repo-lines-v1:sha256:70c5ee4db8600b96a9c3dc96ffe3f7d97b59873bdf2479f26219b6581c6b62b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc1ZjZjOTRlMmZhZWQzYjc5ZWRhMGRkNjUwYTViZmUwZDFlMjhlMjdhMjUyNzJiODM1ODg1ZDU1YjE1NzFjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGYwOWIyMWQ3NzU1NzdjMDE1MDU1MTU0ZGE1NWExN2UyNTVmZmRkMzJhYTg5NTI1MDVlNWEyOWEyYWVmY2UyOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTYwYThlNGEwMTQyZGJlNWUyZjQ1NTJkMWI3NjRiNjExOWJjOTMwZDBlNDM0ZjM5Mjc1YmIxNjk2M2IyNzllYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTdkODYzMmU1NGU5Mjk4YWJiOTU4NzI3ZTJkNTE0MDhhYmFmMTM2NjAzNTM3OTEwMTQwYWJmNjViMzBhYjYxMyJ9"
         }
       ]
     },
     {
       "id": "claim_1640c3e16d8143fdad4901180221c889",
-      "statement": "The Express 5 SSR server (src/server.ts) serves static assets from the ../browser build output with maxAge 1y and index/redirect disabled, delegates all other requests to AngularNodeAppEngine.handle via writeResponseToNodeResponse (falling through with next() when no response), listens on PORT or 4000 when run as main module or under PM2 (pm_id), and exports reqHandler = createNodeRequestHandler(app) for the Angular CLI and Cloud Functions.",
+      "statement": "The Express 5 SSR server (src/server.ts) constructs AngularNodeAppEngine with trustProxyHeaders for x-forwarded-host and x-forwarded-proto, serves static assets from the ../browser build output with maxAge 1y and index/redirect disabled, delegates all other requests to angularApp.handle via writeResponseToNodeResponse (falling through with next() when no response), listens on PORT or 4000 when run as main module or under PM2 (pm_id), and exports reqHandler = createNodeRequestHandler(app) for the Angular CLI and Cloud Functions.",
       "evidence": [
         {
-          "resource": "repo://src/server.ts#L13-L66",
-          "version": "repo-lines-v1:sha256:8175580153642cea0d4757bb94d2fcbfbf3f7fa43f25b729e7b55c82fbf0af8a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MTE2ZjQxZTNiN2FmZWY5YTVjMWIxYmY3NzE3Yjk2OGY3YWYwODUxZjZjYTlhNjVkYWMyYWI0NDkxYzI3OTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyOGM4MWRkYjAyMWQyYjFkMWRhN2NlMDUwMDNiNjY0MjVlYzMyMTEyZmVkNjEyMjBiMmZkODJlYWNiOGU5NTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0ZDFiN2MxYTc5YzIxYTJmNTM3ODMzMWZjZjQ4MzZkNDYwOTgzNGMyZTYwZjljMjkwNzdhMzdkNDkyYjM4YjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/server.ts#L12-L69",
+          "version": "repo-lines-v1:sha256:33c29a160277b48bad689c499efb531fc60e62b3d6082627d703e69ebe5571d5:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1YzYwZTM5MWM0YzFkYzU4OTI2MjMzNDE0Y2EzZWVjNzY3Mzg4MGM3OGY4MzZlMWU0M2I3MmNiYzY1MDkwOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyOGM4MWRkYjAyMWQyYjFkMWRhN2NlMDUwMDNiNjY0MjVlYzMyMTEyZmVkNjEyMjBiMmZkODJlYWNiOGU5NTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyMDkxMTRiNGFhMmM4ZmZiZjg0MGQ4MDE5MDZlYzY2YjgyZGMwODZhM2M4NGRmOThjNGJiNDkyMzllMjQzMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -108,15 +108,15 @@
     },
     {
       "id": "claim_b7331b7b11864892bc34554aa7fda527",
-      "statement": "Hydration is enabled with provideClientHydration(withEventReplay()), and browser-only work is platform-guarded: App runs consumeFragmentToken only when isPlatformBrowser is true.",
+      "statement": "Hydration is enabled with provideClientHydration(withEventReplay(), withNoIncrementalHydration()), and browser-only work is platform-guarded: App runs consumeFragmentToken only when isPlatformBrowser is true.",
       "evidence": [
         {
-          "resource": "repo://src/app/app.config.ts#L21-L21",
-          "version": "repo-lines-v1:sha256:92e4f5d693d1cd1ef40ed8622ff85ed93b39a4fcfb0ff0f726fcd63d415d03f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJlNGY1ZDY5M2QxY2QxZWY0MGVkODYyMmZmODVlZDkzYjM5YTRmY2ZiMGZmMGY3MjZmY2Q2M2Q0MTVkMDNmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJlNGY1ZDY5M2QxY2QxZWY0MGVkODYyMmZmODVlZDkzYjM5YTRmY2ZiMGZmMGY3MjZmY2Q2M2Q0MTVkMDNmMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWI5ZTkyMTg2ZDRiM2IzZDNjNjg4OTQwOTljZDEwODdkN2M5NDNhNjQwMDk3ZWU2OTgzYmY0MGQxNDc2NjEwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzczZGEwYWJhZDRkN2Q3OGM2NDRkNDliYjMzODhmYjYwMmU3NzMwNmNiZDVkYmQ1NmY1MGZhMzViZjEyM2IyOSJ9"
+          "resource": "repo://src/app/app.config.ts#L25-L25",
+          "version": "repo-lines-v1:sha256:9d9a2fdccfaa725cf2823fc0a23ee92ddb21e328fc79b09936922b2e17d1c0e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQ5YTJmZGNjZmFhNzI1Y2YyODIzZmMwYTIzZWU5MmRkYjIxZTMyOGZjNzliMDk5MzY5MjJiMmUxN2QxYzBlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQ5YTJmZGNjZmFhNzI1Y2YyODIzZmMwYTIzZWU5MmRkYjIxZTMyOGZjNzliMDk5MzY5MjJiMmUxN2QxYzBlMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWI5ZTkyMTg2ZDRiM2IzZDNjNjg4OTQwOTljZDEwODdkN2M5NDNhNjQwMDk3ZWU2OTgzYmY0MGQxNDc2NjEwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzczZGEwYWJhZDRkN2Q3OGM2NDRkNDliYjMzODhmYjYwMmU3NzMwNmNiZDVkYmQ1NmY1MGZhMzViZjEyM2IyOSJ9"
         },
         {
-          "resource": "repo://src/app/app.ts#L59-L70",
-          "version": "repo-lines-v1:sha256:36a7b26c8fabb29ab67bdad01e58bc0d1a2cca523edaa47c057fdd5f30c4701c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwOTFmOWIxOTI3NjBjMTA1NjY0YTA5MDQzYWYzYjM2NDFlYjlkODliMmMyOWFjYTIzNDY2YzBhMTNkNzUyMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhMmJkODI4OWY4ZjBhZDZmYmVmMGRkNmMyZTMxODNjMzAzMjMyYjY1MzYwMzBlODVhNTY5YzA5ZjVlM2Y4YTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+          "resource": "repo://src/app/app.ts#L55-L70",
+          "version": "repo-lines-v1:sha256:60d4d79ffd37c23fe960ecaded79ccf45846083a7a7cbd7d7df2dd7109b0a6b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwZjAxYmM3ODk2YTAwNDVmMjI3N2JiMmQ3MGI4NzZhMmYxZTNiODA1ZDE4Y2M4MDBjN2M5MzQxYWJiZjc4YWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmODc2MzMwZDdiY2Q1YWRkMWJhMDcxZTM0NTE1ZjAyZjk0NmUwNjZjNmUzMzJkZGUyMmQzNDg4MTkzZDcwY2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNzM5YTA2YzFjYmIxMjQ0ZTMzNjNkMzhiY2Y5ZmE1MGNlODRmZWQzOTljMjE5M2EzYzdmMDhkNTk5MThiMmEifQ"
         }
       ]
     },
@@ -139,22 +139,56 @@
       "statement": "Authenticated shell chrome: AppTitleStrategy appends ' · Ulabase Starter' to each route title (or sets the bare suffix), and Shell drives a top nav-progress bar from a navigating signal set on NavigationStart and cleared on NavigationEnd, NavigationCancel, or NavigationError so lazy-loaded chunks do not look frozen.",
       "evidence": [
         {
-          "resource": "repo://src/app/app.routes.ts#L8-L22",
-          "version": "repo-lines-v1:sha256:c1fe8eee27bfae912ca0e304ea9b2278dd96d7bf074318517ae0fc97f741f8d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiNmMyODk4OTc5ZDE1ZmZhOTI0MDIzN2RlZmM5ZWQ3ZTdmMWU5ZWRmMzU4ZDk2YjNjMzMzMmViNTVjMDA1OTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhNmViZDYwZGMyZjA0Y2U5YTViYzZlMDJiZDE4Nzg5YTUwNWE3YjFlM2FiNTM1YzEwOWU5ODY0ZmNhMzIzOTQifQ"
+          "resource": "repo://src/app/app.routes.ts#L7-L19",
+          "version": "repo-lines-v1:sha256:86127903c4b16832a655a512c9385c86e7ef4c9500a7cf4912ce2f8314283fd3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzNzk1NTNiMWU4Njc3MDJiN2NhYWU5NmMxOWE3MjI2YTRhNTM4NDUyNDQ4NWY3MDY2MWQ4ZWExYzBhMDY0N2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4NTMyNzI1M2MxYWU3ZTM3YzJlYTNkMWU4YjU0MDFkYmRlNzVmM2M5N2U1YmU1OWY3YWI1NDk5OWZhNGE1ODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4ZDhiNjIxNGYzNzBiYTI2MzRjYWU1ODEwMWRjYTk5YTkzN2EzYjg4ODc1OTExYWI0YWM0M2YyNWZkMWZmNjkifQ"
         },
         {
-          "resource": "repo://src/app/pages/shell/shell.html#L1-L7",
-          "version": "repo-lines-v1:sha256:1b9775d5a15f4c3e9ee11508337eae58c83a5f168a1813ab5baf8af0181b4ad8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjk4ZDc3NGM0YWQzMWQwNWNiMDU5MDQ1MDA4OGY1OGE1NDcyYWE0OTJhOGM1MzVlNzkzZGJkYTk0NjhjNTRhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDZiYTUzMDA3ZGIwZjI1OGE3ZTYxYjgxZWU5NmZkYTFlMGQwMTc5MWQxOGY5NzEwNjRhMDY2ZWUzYTA5OWUzMiJ9"
+          "resource": "repo://src/app/pages/shell/shell.html#L4-L6",
+          "version": "repo-lines-v1:sha256:140cfa89632c7c5b69076f0425e87c65e61e2f9d360dc48235d677392e5a2881:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJlM2I3NTI0YzkwODhhNzc5NzVmYzc3OGE3MzhiYTczOGEyYzdjMzIyMTFiMzk5NzRjN2EzNTlmMzJlNzk5NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjJlMWU3NGRlMzNlYTVhZjQ5OGIwMjE3ZWRmZDM4NWMxMmUwNDA3YTUzZTY2NGY3ZDk4NGIxZmUwNjA5MmQyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2IzOTEyNTg0NzdiM2E4NmQwY2MyYzc1M2ZlMGNhZTk2NjhiOGRmNWFhODFiYzJkMDkzODNmY2IxMjgzYTlmYSJ9"
         },
         {
-          "resource": "repo://src/app/pages/shell/shell.ts#L34-L55",
-          "version": "repo-lines-v1:sha256:ba15b3dac26970d000d0bff1142a4089c3df8fa5997b58cbddb222be652d04ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMGQ0ZGI2MGMwNTBkODE0NTY0MmYxNWQwZWQ4MjQ2M2FmYTFkZmViMGFkY2FjMWQ4NDMwYzI1YzNlNWExMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlY2I4MDY1YWJkNDU0YWU0NWViMzcxMWIzM2I0ZmNmMzVkMGUzOGU0ZTVhMmM0OGQ4ZDAwYzJiNTg0MGY4YWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3MjBiYzA5YWM2ODdiYzc4MzFlODc4NGQxZGYxNjkxYmIyMWRmNzdmODZlMDRmNGEzMjMxMmI1MzA5N2QxZjgifQ"
+          "resource": "repo://src/app/pages/shell/shell.ts#L43-L63",
+          "version": "repo-lines-v1:sha256:2a4afb3549b01965c4e5b94274779b628d3cc7b94e282aaf18a109418713a6ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMGQ0ZGI2MGMwNTBkODE0NTY0MmYxNWQwZWQ4MjQ2M2FmYTFkZmViMGFkY2FjMWQ4NDMwYzI1YzNlNWExMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlY2I4MDY1YWJkNDU0YWU0NWViMzcxMWIzM2I0ZmNmMzVkMGUzOGU0ZTVhMmM0OGQ4ZDAwYzJiNTg0MGY4YWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2N2E1OTkxNTdkOTlmMzhiNmFhYWM1NTg0OTVkOGZlY2QwNjRjOWZlYjQ2ZDkwOGE5ZWMyZjg2OWUwNjk3MDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_324a90575ec5499ca618ab172fb623f0",
+      "statement": "The client route table has two path '' entries: a public pathMatch-full Welcome page and an authGuard-protected Shell with lazy children home, teams, teams/new, teams/:id, and account; the wildcard '**' redirects to ''.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/app.routes.ts#L81-L121",
+          "version": "repo-lines-v1:sha256:fa43ad3c884d42930d8b175be190b0e9bafd947f3b3797266c85d7234cb407f6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZWIxM2IyZDg1NzAzYzM2NGJiNGRhYWJhMWRkNzZlYjE2MjUxYjBhMDhmMGM0MGZhYWEwODFlMjY2MjVmOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0ZTZlYWRlZmQ2NjNkODUyN2ZlOWQ5MjEwMTc0YmZmZjJjYjkwZWY1MTBjMDVjNmE5YmRkNTQ1ZDEyYjJiZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1MTk0ODFjMDJkYjlkMmEwMTgzZTczZDA5ZjIzNzhmODYwMjU1MDYyYzI3NjVmOTZhMDVjZGUzMDc5MzA3N2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_260c0837b2d74748859fca727ad38d82",
+      "statement": "The Welcome page is RenderMode.Server so the public first page arrives as HTML; in the browser it checks getToken() and navigates to /home with replaceUrl when a session exists, and only after render fetches apiUrl/ping to show connection status — the server always renders the page because it has no session.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/app.routes.server.ts#L49-L54",
+          "version": "repo-lines-v1:sha256:9cba5500090534b9cb8f76502a5bff1658c73b5a45fb5277b0a5ccad1cc9101d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjExMWYyMzlhYzY1YzlmZWNkNGY3OTc1ZDRlZTBjNjc3YjU4YThlYTY3ODUyZWEyNWQyNzkyMzkyNTE4ZDJmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDlhYWFiZDJjMmEyMjdkNDM5NWZiNmE1NDA1MTFiNzRmNGU5Nzc3M2Q0ZDk0MzJhZWFmMjRkZjc4MGE0ZmNhNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzg5ZWFmOGE3MzI1NDYxOWFhNTkyZTRhNDcxMTUxY2M0MjgwMGJiMzc0ODM4ZDgwYzRiYzkwNTgxMzIzYjdlNCJ9"
+        },
+        {
+          "resource": "repo://src/app/pages/welcome/welcome.ts#L50-L63",
+          "version": "repo-lines-v1:sha256:d127b95e782e3d4f2c3e84e5a6e7dd86ea15517a336f4f338be68a32063abe53:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZjY5MDA3YTdlNzVjY2RiMmMxOWVmYTlkOTVjNDNiZjc4N2YzM2EyYjljODI2NWM0YTVjZTY0MmZlNmRiZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjZDI5NWExZGMwMjA5MWQzYWRmNDQyMmVhNDAzNmFlN2QwYzE1M2JiYTVjY2YyYjdiNTMyOWE4YWY1NTAwMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e9b86a0024e7421d86ddd592d410e0db",
+      "statement": "app.html renders app-consents-gate unconditionally above either router-outlet or the Connect-your-service setup screen, so the 451 consents overlay can cover the whole app regardless of apiConfigured.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/app.html#L1-L8",
+          "version": "repo-lines-v1:sha256:1c758d71f077cde956d9391e1c9ad8d17f8c40867022de213eb5b4d17c6172dc:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTE2YjRiY2YxMTI4NzgwYWNjZDMwZTEzMTgwN2U0MzI2Zjc0YjA5OTFlMDc2YjM3ZjQzMmNkNDg5MDkxY2MzOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk0NDViNGQ0YTZiNGYzYTcxNzkyN2VjM2RlNTRjNGM1NWI2Yjc5NWE3MWJlMjZiODEzYTA3MTU4OWE4MjZhYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmJlMDVhYzM3OWI2YzU4OTg2YjBjMjE0NGY0MDU4MzM0YTczZDc3ZTc1ZDljYWViOGI4MzE4YWM2ZjliMmI0ZSJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-21T15:24:47.543Z"
+    "at": "2026-11-29T16:19:11.792Z"
   }
 }
