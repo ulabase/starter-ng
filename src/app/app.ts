@@ -5,6 +5,7 @@ import { isValidApiBaseUrl, setToken, scheduleRefresh } from '@ulabase/kit-ng';
 import { environment } from '../environments/environment';
 import { justSignedUp } from './just-signed-up';
 import { ConsentsGate } from './consents-gate';
+import { SessionStatus } from './session-status/session-status';
 
 /**
  * Read a URL fragment like #access_token=...&token_type=Bearer&expires_in=900
@@ -40,7 +41,7 @@ function consumeFragmentToken(): void {
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, ConsentsGate],
+  imports: [RouterOutlet, ConsentsGate, SessionStatus],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.css',

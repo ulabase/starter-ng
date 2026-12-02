@@ -1,0 +1,15 @@
+@if (retrying(); as wait) {
+  <div class="session-status" role="status" aria-live="polite">
+    <p class="session-status-title">The service is busy. Trying again in {{ secondsLeft() }} s.</p>
+    <p class="session-status-detail">Attempt {{ wait.attempt + 1 }} of {{ wait.attempts }}.</p>
+  </div>
+} @else if (unavailable()) {
+  <div class="session-status" role="alert">
+    <p class="session-status-title">The service is not answering right now.</p>
+    <button type="button" class="btn-primary" (click)="tryAgain()">Try again</button>
+  </div>
+} @else if (slow()) {
+  <div class="session-status" role="status" aria-live="polite">
+    <p class="session-status-detail">Loading…</p>
+  </div>
+}

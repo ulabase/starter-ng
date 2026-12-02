@@ -8,6 +8,8 @@ import { Alert } from '../../../ui/alert/alert';
 
 const ERROR_MESSAGES: Record<string, string> = {
   invalid_token: 'This link is invalid or has expired.',
+  // the kit ends a session whose token expired (a tab left open overnight) and comes here
+  session_expired: 'Your session expired. Sign in again.',
   token_expired:
     'This verification link has expired. Use "Forgot password?" below to get a new link: it also verifies your email.',
 };

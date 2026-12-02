@@ -1,6 +1,7 @@
 <app-consents-gate />
 
 @if (apiConfigured) {
+  <app-session-status />
   <router-outlet />
 } @else {
   <!-- Step zero of the getting-started plan: until apiUrl points at a
