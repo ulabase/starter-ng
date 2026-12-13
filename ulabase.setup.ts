@@ -232,7 +232,8 @@ export default defineSetup('Angular starter', [
       if (!(await admin.isFeatureInstalled(srvId, 'origin-allowlist'))) return false;
       const config = await admin.getFeatureConfig(srvId, 'origin-allowlist');
       const origins = (config['allowed-origins'] as string[] | undefined) ?? [];
-      return origins.includes(APP_URL);
+      const { url } = await admin.serviceToken(srvId);
+      return origins.includes(APP_URL) && origins.includes(url);
     },
     apply: async ({ admin, srvId }) => {
       if (!(await admin.isFeatureInstalled(srvId, 'origin-allowlist'))) {
@@ -241,10 +242,12 @@ export default defineSetup('Angular starter', [
       const config = await admin.getFeatureConfig(srvId, 'origin-allowlist');
       const origins = (config['allowed-origins'] as string[] | undefined) ?? [];
       // Added, never replaced: a service reached from more than one origin —
-      // localhost and the deployed app — must keep both.
+      // localhost and the deployed app — must keep both. The service's own address
+      // too: the sign-in page it serves to AI agents (MCP) posts back to it.
+      const { url } = await admin.serviceToken(srvId);
       await admin.updateFeatureConfig(srvId, 'origin-allowlist', {
         ...config,
-        'allowed-origins': [...new Set([...origins, APP_URL])],
+        'allowed-origins': [...new Set([...origins, APP_URL, url])],
       });
     },
   }),
