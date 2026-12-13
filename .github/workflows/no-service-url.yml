@@ -29,3 +29,13 @@ jobs:
             exit 1
           fi
           echo "No service URL in src/environments."
+      - name: no ulabase.json
+        # the command writes it, with the ids of the services of each environment, while the
+        # template is tested: in the template every clone starts from, it must not exist
+        run: |
+          if [ -e ulabase.json ]; then
+            echo "ulabase.json is committed: it names the services of our own environments."
+            echo "Remove it before merging into main."
+            exit 1
+          fi
+          echo "No ulabase.json."
