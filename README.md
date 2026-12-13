@@ -2,6 +2,8 @@
 
 [![CLA assistant](https://cla-assistant.io/readme/badge/ulabase/starter-ng)](https://cla-assistant.io/ulabase/starter-ng)
 
+**Try it live: [starter-ng.ulabase.net](https://starter-ng.ulabase.net)**, the demo of this starter.
+
 An Angular app with sign-up, login, Google and GitHub sign-in, email verification, password reset,
 teams and invitations — working, not sketched. Clone it, point it at a free service, and you have
 the boring half of an application already done.
