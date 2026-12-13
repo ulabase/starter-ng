@@ -9,7 +9,7 @@
 import { ChangeDetectionStrategy, Component, PLATFORM_ID, afterNextRender, computed, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
-import { getToken } from '@ulabase/kit-ng';
+import { getToken, takeReturnUrl } from '@ulabase/kit-ng';
 import { environment } from '../../../environments/environment';
 
 const DOCS_MCP = 'https://d0c5a1.ulabase.app/mcp';
@@ -51,7 +51,8 @@ export class Welcome {
   constructor() {
     // a signed-in user goes on to the app; the server has no session, so it always renders the page
     if (isPlatformBrowser(inject(PLATFORM_ID)) && getToken()) {
-      void inject(Router).navigateByUrl('/home', { replaceUrl: true });
+      // back to the page the guard turned away, if any (a deep link), else the app
+      void inject(Router).navigateByUrl(takeReturnUrl() ?? '/home', { replaceUrl: true });
     }
 
     // the service answers /ping to anyone: a plain way to show the connection is live. In the
